@@ -20,7 +20,7 @@ hello::alec()
     // make a channel
     pyre::journal::debug_t channel("hello.friends");
     // show me
-    channel << pyre::journal::at(__HERE__) << "friend: Alec" << pyre::journal::endl;
+    channel << pyre::journal::here() << "friend: Alec" << pyre::journal::endl;
 
     // easy enough
     return "Alec";
