@@ -24,7 +24,7 @@ main(int argc, char * argv[])
     pyre::journal::debug_t channel("say.hello");
 
     // print a message
-    channel << pyre::journal::at(__HERE__) << hello::hello() << " " << hello::alec() << "!"
+    channel << pyre::journal::here() << hello::hello() << " " << hello::alec() << "!"
             << pyre::journal::endl;
 
     // all done
