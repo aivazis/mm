@@ -29,8 +29,8 @@ except ImportError:
     _mm_pdir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".mm"))
     # if it doesn't exist, make it
     os.makedirs(_mm_pdir, exist_ok=True)
-    # and deposit it there
-    _mm_pyre = os.path.join(_mm_pdir, _pyre_boot)
+    # and deposit it there, under the name of its release, so a new pin fetches a new archive
+    _mm_pyre = os.path.join(_mm_pdir, f"pyre-boot-{_pyre_release}.zip")
     # if the file is not already there
     if not os.path.exists(_mm_pyre):
         # form the source url
