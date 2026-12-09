@@ -22,7 +22,7 @@ try:
 # if it's not accessible
 except ImportError:
     # we will download the canonical version
-    _pyre_release = "v1.15.1"
+    _pyre_release = "v1.15.2"
     # of the bootstrapping archive
     _pyre_boot = "pyre-boot.zip"
     # form the home of the python bootstrap
