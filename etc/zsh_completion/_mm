@@ -312,6 +312,8 @@ _mm_get_project_names() {
 
 # Parse all asset declarations from .mm config files
 # Returns lines in format: "type|name"
+# A word that holds a make expression, such as ${if $(x),name,}, is computed by make rather than
+# named, so it offers nothing to complete
 _mm_parse_assets() {
     local project_root=$1
     local mm_dir="$project_root/.mm"
@@ -325,36 +327,36 @@ _mm_parse_assets() {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "library|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "library|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "library|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "library|" a[i];
             }
         }
         /\.packages[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "package|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "package|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "package|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "package|" a[i];
             }
         }
         /\.extensions[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "extension|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "extension|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "extension|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "extension|" a[i];
             }
         }
         /\.tests[[:space:]]*:?=[[:space:]]/ {
@@ -362,60 +364,60 @@ _mm_parse_assets() {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "testsuite|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "testsuite|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "testsuite|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "testsuite|" a[i];
             }
         }
         /\.docker-images[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "docker|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "docker|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "docker|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "docker|" a[i];
             }
         }
         /\.webpack[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "webpack|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "webpack|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "webpack|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "webpack|" a[i];
             }
         }
         /\.vite[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "vite|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "vite|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "vite|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "vite|" a[i];
             }
         }
         /\.verbatim[[:space:]]*:?=[[:space:]]/ {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "verbatim|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "verbatim|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print "verbatim|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print "verbatim|" a[i];
             }
         }
         ' "$config_file"
@@ -655,12 +657,12 @@ _mm_complete_boot_stage_targets() {
             sub(/^[^:+]*:?=[[:space:]]*/, "");
             gsub(/#.*/, "");
             n = split($0, a);
-            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print proj "|" a[i];
+            for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print proj "|" a[i];
             while ($0 ~ /\\[[:space:]]*$/) {
                 if (getline <= 0) break;
                 gsub(/#.*/, "");
                 n = split($0, a);
-                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /\\/) print proj "|" a[i];
+                for (i = 1; i <= n; i++) if (a[i] != "" && a[i] !~ /[\\$(){},]/) print proj "|" a[i];
             }
         }
     ' "$mm_dir"/*.mm(N) 2>/dev/null)
